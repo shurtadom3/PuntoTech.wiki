@@ -1,6 +1,6 @@
 # PuntoTech — Wiki Técnica
 
-# Documentación técnica del proyecto
+> Documentación técnica del proyecto: 
 
 ---
 
@@ -16,50 +16,103 @@
 
 # 1. Estructura del Backend
 
-El backend sigue una Arquitectura en Capas (Layered Architecture) combinada con principios SOLID.  
+El backend sigue una **Arquitectura en Capas (Layered Architecture)** combinada con principios **SOLID**.
 
-Cada carpeta tiene una única responsabilidad, y las dependencias fluyen solo hacia abajo.
+Cada carpeta tiene una única responsabilidad y las dependencias fluyen solo hacia abajo.
 
-</code></pre><p>backend/<br>├── api/<br>│ ├── application/<br>│ │ └── services.py ← Toda la lógica de negocio<br>│ ├── domain/<br>│ │ └── Builder.py ← Construcción validada de objetos<br>│ ├── infra/<br>│ │ ├── Email_mock.py ← Notificaciones en DEV (consola)<br>│ │ ├── Email_real.py ← Notificaciones en PROD (SMTP)<br>│ │ └── Factory.py ← Decide qué implementación usar<br>│ ├── presentation/<br>│ │ ├── views.py ← Recibe HTTP, llama servicio, responde<br>│ │ └── serializers.py ← Valida formato de entrada/salida<br>│ ├── models.py ← Esquema de base de datos<br>│ ├── admin.py<br>│ └── urls.py<br>└── config/<br>├── settings.py<br>├── urls.py ← Enrutador raíz<br>├── asgi.py<br>└── wsgi.py</p><pre><code>
+```
+backend/
+├── api/
+│   ├── application/
+│   │   └── services.py
+│   ├── domain/
+│   │   └── Builder.py
+│   ├── infra/
+│   │   ├── Email_mock.py
+│   │   ├── Email_real.py
+│   │   └── Factory.py
+│   ├── presentation/
+│   │   ├── views.py
+│   │   └── serializers.py
+│   ├── models.py
+│   ├── admin.py
+│   └── urls.py
+└── config/
+    ├── settings.py
+    ├── urls.py
+    ├── asgi.py
+    └── wsgi.py
+```
 
 ## Flujo de dependencias
 
-presentation/ → application/ → domain/ → models.py<br>↘<br>infra/
+```
+presentation → application → domain → models
+                        ↘
+                        infra
+```
 
 ## Justificación de cada capa
 
-| Carpeta | Responsabilidad | Archivos clave |
-|--------|----------------|---------------|
-| `presentation/` | Recibe requests HTTP, valida formato y devuelve responses | `views.py`, `serializers.py` |
-| `application/` | Toda la lógica de negocio del sistema | `services.py` |
-| `domain/` | Objetos de negocio y reglas independientes de frameworks | `Builder.py` |
-| `infra/` | Servicios externos intercambiables | `Email_mock.py`, `Email_real.py`, `Factory.py` |
-| `models.py` | Definición del esquema de base de datos | `models.py` |
-| `config/` | Configuración global de Django | `settings.py`, `urls.py` |
+| Carpeta      | Responsabilidad                           | Archivos clave           |
+| ------------ | ----------------------------------------- | ------------------------ |
+| presentation | Recibe requests HTTP y devuelve responses | views.py, serializers.py |
+| application  | Lógica de negocio del sistema             | services.py              |
+| domain       | Reglas de negocio puras                   | Builder.py               |
+| infra        | Servicios externos intercambiables        | Email_mock, Email_real   |
+| models       | Esquema de base de datos                  | models.py                |
+| config       | Configuración global                      | settings.py              |
 
 
- Si algo cambia, solo debe tocarse una carpeta.
+Si algo cambia, solo debe tocarse una carpeta.
 
-- Cambiar proveedor de email → `infra/`
-- Cambiar regla de negocio → `application/`
-- Cambiar formato de la API → `presentation/`
-- Cambiar base de datos → `models.py` y `settings.py`
+* Cambiar proveedor de email → `infra`
+* Cambiar lógica de negocio → `application`
+* Cambiar API → `presentation`
+* Cambiar base de datos → `models` y `settings`
 
 ---
 
 # 2. Estructura del Frontend
 
-El frontend está construido con React + Vite + TypeScript, organizado por responsabilidad de UI.
+El frontend está construido con React + Vite + TypeScript.
 
-</code></pre><p>frontend/<br>├── public/<br>│ └── vite.svg<br>├── src/<br>│ ├── assets/ ← Imágenes y recursos estáticos<br>│ ├── components/ ← Componentes reutilizables<br>│ ├── pages/ ← Páginas/vistas de la app<br>│ │ ├── home.tsx ← Hero section con animaciones<br>│ │ ├── navbar.tsx ← Barra de navegación<br>│ │ ├── categories.tsx ← Sección de categorías<br>│ │ ├── products.tsx ← Listado de productos<br>│ │ ├── combo.tsx ← Combos (backend listo)<br>│ │ └── footer.tsx ← Pie de página<br>│ ├── type/ ← Tipos TypeScript<br>│ │ └── api.ts ← Interfaces de la API<br>│ ├── index.tsx ← Layout principal<br>│ ├── App.jsx ← Punto de entrada con rutas<br>│ ├── App.css<br>│ ├── index.css<br>│ └── main.jsx ← Monta la app en el DOM<br>├── index.html<br>├── vite.config.js<br>├── eslint.config.js<br>├── package.json<br>└── README.md</p><pre><code>
+```
+frontend/
+├── public/
+│   └── vite.svg
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── pages/
+│   │   ├── home.tsx
+│   │   ├── navbar.tsx
+│   │   ├── categories.tsx
+│   │   ├── products.tsx
+│   │   ├── combo.tsx
+│   │   └── footer.tsx
+│   ├── type/
+│   │   └── api.ts
+│   ├── index.tsx
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── vite.config.js
+├── eslint.config.js
+├── package.json
+└── README.md
+```
+
 ## Justificación de la estructura
 
-| Carpeta | Responsabilidad |
-|--------|----------------|
-| `pages/` | Cada archivo representa una sección visible de la app |
-| `components/` | Componentes reutilizables |
-| `assets/` | Recursos estáticos |
-| `type/` | Tipos TypeScript centralizados |
+| Carpeta    | Responsabilidad              |
+| ---------- | ---------------------------- |
+| pages      | Secciones visibles de la app |
+| components | Componentes reutilizables    |
+| assets     | Imágenes y recursos          |
+| type       | Tipos TypeScript de la API   |
 
 
 ---
@@ -68,7 +121,7 @@ El frontend está construido con React + Vite + TypeScript, organizado por respo
 
 ## Builder — `domain/Builder.py`
 
-Construye un `Pedido` validado paso a paso.
+Construye un pedido validado paso a paso.
 
 ```python
 pedido = (
@@ -79,12 +132,139 @@ pedido = (
     .calcular_total()
     .build()
 )
-</code></pre><h3>Ventajas</h3><ul><li><p>Construcción paso a paso</p></li><li><p>Validación temprana</p></li><li><p>Código extensible</p></li></ul><hr><h2>Factory — <code inline="">infra/Factory.py</code></h2><p>Decide qué implementación de notificación usar según el entorno.</p><pre><code class="language-python">notificador = NotificadorFactory.crear()
-</code></pre>
-Entorno | Implementación
--- | --
-DEV | EmailMock
-PROD | EmailReal
+```
 
-<hr><blockquote><p><strong>Conclusión:</strong><br>PuntoTech no es solo un monolito funcional — es un <strong>monolito modular</strong>.<br>La arquitectura en capas, servicios desacoplados y el patrón Factory crean los límites naturales que permiten migrar fácilmente a <strong>microservicios con API Gateway</strong>.</p></blockquote><pre><code>
+Ventajas:
+
+* Separa construcción y validación
+* Permite extender fácilmente
+* Evita estados inválidos
+
 ---
+
+## Factory — `infra/Factory.py`
+
+Decide qué notificador usar según el entorno.
+
+```python
+notificador = NotificadorFactory.crear()
+```
+
+* DEV → consola
+* PROD → email SMTP
+
+---
+
+## Service Layer — `application/services.py`
+
+Toda la lógica de negocio vive en servicios.
+
+| Servicio             | Responsabilidad     |
+| -------------------- | ------------------- |
+| UsuarioService       | Registro y perfil   |
+| ProductoService      | Catálogo            |
+| StockService         | Inventario          |
+| CarritoService       | Carrito             |
+| PedidoService        | Creación de pedidos |
+| RecomendacionService | Recomendaciones     |
+
+---
+
+## Dependency Injection
+
+Los servicios reciben dependencias en el constructor.
+
+```python
+class CarritoService:
+
+    def __init__(self):
+        self.stock_service = StockService()
+```
+
+Esto permite **mockear dependencias en tests**.
+
+---
+
+# 4. Diagrama de secuencia — Crear Pedido
+
+Endpoint principal:
+
+```
+POST /api/pedidos/crear/
+```
+
+```
+Cliente → View → PedidoService → StockService → Builder → DB
+```
+
+Flujo simplificado:
+
+1. Cliente envía request
+2. View valida datos
+3. PedidoService obtiene carrito
+4. StockService valida inventario
+5. StockService reserva stock
+6. Builder crea pedido
+7. StockService confirma descuento
+8. Se limpia carrito
+9. Se envía confirmación
+10. Cliente recibe `201 Created`
+
+
+<img width="1149" height="1500" alt="image" src="https://github.com/user-attachments/assets/dd402c6b-b99c-4264-9956-4ed026252d2a" />
+
+---
+
+# 5. Preparación para API Gateway
+
+la arquitectura permite migrar a microservicios.
+
+## URLs por dominio
+
+| URL                  | Microservicio futuro   |
+| -------------------- | ---------------------- |
+| /api/usuarios        | users-service          |
+| /api/productos       | catalog-service        |
+| /api/carrito         | cart-service           |
+| /api/pedidos         | orders-service         |
+| /api/recomendaciones | recommendation-service |
+
+---
+
+## Arquitectura futura
+
+```
+Cliente React
+      │
+  API Gateway
+      │
+ ┌───────────────┬───────────────┬───────────────┐
+ users-service  catalog-service  orders-service
+```
+
+---
+
+## Qué faltaría agregar
+
+| Elemento       | Descripción        |
+| -------------- | ------------------ |
+| JWT            | Autenticación      |
+| Docker         | Contenedores       |
+| Message Broker | RabbitMQ / SQS     |
+| Env vars       | DATABASE_URL, SMTP |
+
+---
+
+
+PuntoTech esta preparado para escalar a microservicios gracias a:
+
+* Arquitectura en capas
+* Servicios desacoplados
+* Patrones Builder, Factory y Service Layer
+
+---
+
+
+
+
+
