@@ -21,9 +21,11 @@ El backend sigue una Arquitectura en Capas (Layered Architecture) combinada con 
 Cada carpeta tiene una única responsabilidad, y las dependencias fluyen solo hacia abajo.
 
 </code></pre><p>backend/<br>├── api/<br>│ ├── application/<br>│ │ └── services.py ← Toda la lógica de negocio<br>│ ├── domain/<br>│ │ └── Builder.py ← Construcción validada de objetos<br>│ ├── infra/<br>│ │ ├── Email_mock.py ← Notificaciones en DEV (consola)<br>│ │ ├── Email_real.py ← Notificaciones en PROD (SMTP)<br>│ │ └── Factory.py ← Decide qué implementación usar<br>│ ├── presentation/<br>│ │ ├── views.py ← Recibe HTTP, llama servicio, responde<br>│ │ └── serializers.py ← Valida formato de entrada/salida<br>│ ├── models.py ← Esquema de base de datos<br>│ ├── admin.py<br>│ └── urls.py<br>└── config/<br>├── settings.py<br>├── urls.py ← Enrutador raíz<br>├── asgi.py<br>└── wsgi.py</p><pre><code>
+
 ## Flujo de dependencias
 
-</code></pre><p>presentation/ → application/ → domain/ → models.py<br>↘<br>infra/</p><pre><code>
+presentation/ → application/ → domain/ → models.py<br>↘<br>infra/
+
 ## Justificación de cada capa
 
 | Carpeta | Responsabilidad | Archivos clave |
