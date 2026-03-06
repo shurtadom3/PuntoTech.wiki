@@ -1,6 +1,6 @@
-#PuntoTech — Wiki Técnica
+# PuntoTech — Wiki Técnica
 
-#Documentación técnica del proyecto
+# Documentación técnica del proyecto
 
 ---
 
