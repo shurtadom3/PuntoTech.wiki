@@ -2,7 +2,7 @@
  
 ## 1. Contexto
  
-PuntoTech es un e-commerce de tecnología, en este taller se busco implemntar un microservicio con flask. Esta página documenta los cambios sugeridos en el taller aplicando el **Strangler Fig Pattern**: un microservicio Flask independiente mientras el resto del sistema sigue operando sin cambios.
+PuntoTech es un e-commerce de tecnología, en este taller se busco implementar un microservicio con flask. Esta página documenta los cambios sugeridos en el taller aplicando el **Strangler Fig Pattern**: un microservicio Flask independiente mientras el resto del sistema sigue operando sin cambios.
  
 ---
  
