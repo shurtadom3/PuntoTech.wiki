@@ -167,4 +167,4 @@ curl -X POST http://localhost/api/v2/recomendaciones/usuario-123 \
 
 Los commits del repositorio aparecen registrados desde una sola cuenta debido a que el equipo trabajó de forma sincrónica mediante videollamada, escribiendo y validando el código en conjunto desde un único computador. Esta metodología se adoptó para evitar conflictos de merge y duplicidad de código, dado que ambos integrantes participaron activamente en cada decisión técnica durante el desarrollo del proyecto.
 
-<img width="1917" height="1083" alt="image" src="https://github.com/user-attachments/assets/6c6d6e72-e2b7-4d14-b3ea-f4232577322e" />
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/6c6d6e72-e2b7-4d14-b3ea-f4232577322e" />
