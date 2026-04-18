@@ -190,4 +190,11 @@ curl -X POST http://localhost/api/v2/recomendaciones/usuario-123 \
       {"id": "2", "nombre": "WH-1000XM5", "marca": "Sony", "precio": 1499000}
     ]
   }'
+
+---
+ 
+## 8. Trabajo en Equipo
+
+Los commits del repositorio aparecen registrados desde una sola cuenta debido a que el equipo trabajó de forma sincrónica mediante videollamada, escribiendo y validando el código en conjunto desde un único computador. Esta metodología se adoptó para evitar conflictos de merge y duplicidad de código, dado que ambos integrantes participaron activamente en cada decisión técnica durante el desarrollo del proyecto.
+
 ```
