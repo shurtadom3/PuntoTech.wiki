@@ -20,9 +20,11 @@ Se evaluaron tres módulos del monolito usando los criterios definidos en el tal
  
 `RecomendacionService` obtuvo el mayor puntaje por tres razones:
  
-1. **Bajo acoplamiento**: solo lee `PerfilUsuario` y `Producto`. No escribe, no participa en transacciones. Puede recibir los datos como payload JSON sin acceso directo a la base de datos.
-2. **Alta frecuencia de cambio potencial**: el módulo de recomendaciones es el candidato natural para incorporar modelos de ML (colaborativo, híbrido), A/B testing de algoritmos y personalización en tiempo real. Cada experimento requeriría un deploy del monolito completo si permanece allí.
-3. **Consumo de recursos aislable**: un modelo de recomendación con embeddings puede consumir CPU/RAM significativa. Aislarlo permite escalarlo horizontalmente de forma independiente sin afectar el checkout ni el stock.
+1. **Poco conectado con el resto**: solo consulta información de usuarios y productos, no modifica nada ni depende de otras partes del sistema. Se le pueden enviar los datos directamente sin necesidad de tocar la base de datos.
+
+2. **Va a cambiar mucho en el futuro**: las recomendaciones son la parte del sistema que más va a evolucionar, por ejemplo agregando inteligencia artificial o pruebas de diferentes algoritmos. Si sigue dentro del monolito, cada cambio obliga a actualizar todo el sistema completo.
+
+3. **Puede volverse pesado**: calcular recomendaciones inteligentes consume mucho procesamiento. Tenerlo separado permite darle más recursos solo a él sin afectar el carrito ni los pedidos.
 ---
  
 ## 3. Separación Técnica
