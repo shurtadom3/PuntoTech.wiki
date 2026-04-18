@@ -12,7 +12,7 @@ Se evaluaron tres módulos del monolito usando los criterios definidos en el tal
  
 | Módulo | Frecuencia de cambio | Consumo de recursos | Acoplamiento con DB | **Puntaje total** |
 |---|---|---|---|---|
-| **RecomendacionService** | Alto — criterios cambian con A/B testing y ML | Medio-alto — puede escalar a modelos de ML con latencia elevada | **Bajo** — solo lectura de `PerfilUsuario` y `Producto`, sin escrituras críticas | **🥇 9/12** |
+| **RecomendacionService** | Alto — criterios cambian con A/B testing y ML | Medio-alto — puede escalar a modelos de ML con latencia elevada | **Bajo** — solo lectura de `PerfilUsuario` y `Producto`, sin escrituras críticas | **9/12** |
 | PedidoService | Bajo — flujo de negocio estable | Alto — transacciones, reservas de stock, notificaciones | Muy alto — orquesta 5 tablas con `select_for_update` | 5/12 |
 | CarritoService | Medio | Bajo | Alto — requiere `Carrito`, `ItemCarrito`, `Stock` en sync | 6/12 |
  
