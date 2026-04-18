@@ -87,38 +87,6 @@ Django conserva el endpoint `/api/recomendaciones/{id}/` para compatibilidad hac
  
 ## 4. Diagrama de la Nueva Arquitectura
  
-```
-┌─────────────────────────────────────────────────────┐
-│                    Cliente / Frontend                │
-│                  (React + Vite :5173)               │
-└───────────────────────┬─────────────────────────────┘
-                        │ HTTP :80
-                        ▼
-┌─────────────────────────────────────────────────────┐
-│                   Nginx (Reverse Proxy)             │
-│                                                     │
-│  /api/*  ─────────────────────┐                     │
-│                               ▼                     │
-│                    ┌──────────────────┐             │
-│                    │  Django :8000    │             │
-│                    │  (Monolito)      │             │
-│                    │                 │             │
-│                    │  Usuarios        │             │
-│                    │  Productos       │             │
-│  /api/v2/          │  Carrito         │             │
-│  recomendaciones/  │  Pedidos         │             │
-│       │            └──────┬───────────┘             │
-│       │                   │                         │
-│       ▼                   ▼                         │
-│  ┌──────────────┐   ┌─────────────────┐            │
-│  │ Flask :5000  │   │  SQLite3        │            │
-│  │ (Microsvicio)│   │  (db.sqlite3)   │            │
-│  │              │   └─────────────────┘            │
-│  │ Recomend.    │                                   │
-│  └──────────────┘                                   │
-└─────────────────────────────────────────────────────┘
-```
- 
 ```mermaid
 graph TD
     Cliente["Cliente / Frontend"] -->|HTTP :80| Nginx
