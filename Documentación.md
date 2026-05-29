@@ -263,6 +263,9 @@ PuntoTech esta preparado para escalar a microservicios gracias a:
 * Patrones Builder, Factory y Service Layer
 
 ---
+# Diagrama de Clases 
+<img width="1600" height="1371" alt="image" src="https://github.com/user-attachments/assets/3d94aca5-751e-4a0e-9a94-1ce1e6015b89" />
+
 
 
 
